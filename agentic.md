@@ -3,7 +3,29 @@
 <img width="1103" height="816" alt="image" src="https://github.com/user-attachments/assets/0222eeb9-b1df-4142-8e7f-8d8175b144aa" />
 
 # how they working together
-
+```
+apiVersion: agentic.openshift.io/v1alpha1
+kind: AgenticRun
+metadata:
+  name: investigate-hub-cluster
+  namespace: openshift-lightspeed
+spec:
+  request: "Investigate any firing alerts or degraded cluster operators on the hub cluster."
+  analysis:
+    agent: default
+  execution:
+    agent: default
+  verification:
+    agent: default
+  tools:
+    mcpServers:
+      - name: kubernetes-mcp-server
+        url: http://kubernetes-mcp-server.kubernetes-mcp-server.svc.cluster.local:8080/mcp
+    skills:
+      - image: quay.io/openshiftanalytics/agentic-skills:latest
+        paths:
+          - /skills/cluster-troubleshoot/investigate-alert
+```
 | Component | Role in the Sandbox | Analogy |
 | :--- | :---: | ---: |
 | skills (/skills/cluster-troubleshoot/investigate-alert) | Provides the Standard Operating Procedure (SOP) and pre-built diagnostic scripts | The runbook an SRE follows |

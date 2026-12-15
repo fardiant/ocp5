@@ -2,6 +2,8 @@
 
 <img width="1103" height="816" alt="image" src="https://github.com/user-attachments/assets/0222eeb9-b1df-4142-8e7f-8d8175b144aa" />
 
+<img width="1427" height="523" alt="image" src="https://github.com/user-attachments/assets/9ddb6e06-b3d8-42bf-ab44-371fe1a3a8ab" />
+
 # how they working together
 ```
 apiVersion: agentic.openshift.io/v1alpha1

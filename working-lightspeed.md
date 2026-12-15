@@ -28,7 +28,7 @@ oc auth can-i create namespaces --as=system:serviceaccount:kubernetes-mcp-server
 `````````
 
 
-# create cert and cm
+# create cm for cert
 ```
 # 1st cert
 openssl s_client -showcerts -servername models.corp.redhat.com -connect models.corp.redhat.com:443 </dev/null 2>/dev/null   | sed -n '/-----BEGIN CERTIFICATE-----/,/-----END CERTIFICATE-----/p' > /tmp/full.crt
@@ -67,17 +67,18 @@ openssl crl2pkcs7 -nocrl -certfile join.pem | openssl pkcs7 -print_certs -text -
         Subject: 3 Certificate Authority 
 
 
-# create cm 
+# create cm with cert
 oc create configmap redhat-it-ca   --from-file=ca-bundle.crt=/tmp/join.pem   -n openshift-lightspeed
 ```
 
-# create secret
+# create secret with apitoken
 ```
 oc create secret generic credentials  --from-literal=apitoken="xxxxxxxxxx"  -n openshift-lightspeed
 ```
 
 # OLSconfig
 ```
+cat << EOF > olsconfig.yaml
 apiVersion: ols.openshift.io/v1alpha1
 kind: OLSConfig
 metadata:
@@ -126,6 +127,7 @@ spec:
     guardrails:
       toolResultInspection:
         enabled: false
+EOF
 ````
 
 # Agentic run

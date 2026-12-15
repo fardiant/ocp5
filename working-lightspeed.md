@@ -20,6 +20,18 @@ helm upgrade -i -n kubernetes-mcp-server --create-namespace kubernetes-mcp-serve
 helm list -A
 ```
 
+# RH MCP Server
+```
+helm repo add openshift-helm-charts https://charts.openshift.io/
+helm repo update
+
+helm upgrade -i -n openshift-mcp-server --create-namespace \
+  openshift-mcp-server openshift-helm-charts/redhat-openshift-mcp-server \
+  --set ingress.host=redhat-mcp-server.apps.hub.5g-deployment.lab
+
+curl -i http://redhat-mcp-server.apps.hub.5g-deployment.lab/sse
+```
+
 # add policy
 ```
 oc adm policy add-cluster-role-to-user admin  system:serviceaccount:openshift-lightspeed:lightspeed-service-api

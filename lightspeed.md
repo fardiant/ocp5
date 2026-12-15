@@ -10,6 +10,8 @@ https://developers.redhat.com/articles/2026/02/04/how-connect-openshift-lightspe
 ```
 # MCP deployment
 ```
+export KUBECONFIG=~/.kcli/clusters/hub/auth/kubeconfig
+
 curl -fsSL https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz -o /tmp/helm.tar.gz && tar -xzf /tmp/helm.tar.gz -C /tmp && mv /tmp/linux-amd64/helm /usr/local/bin/helm && rm -rf /tmp/helm.tar.gz /tmp/linux-amd64
 
 helm upgrade -i -n kubernetes-mcp-server --create-namespace kubernetes-mcp-server \

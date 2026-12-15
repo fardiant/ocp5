@@ -2,6 +2,15 @@
 
 <img width="1103" height="816" alt="image" src="https://github.com/user-attachments/assets/0222eeb9-b1df-4142-8e7f-8d8175b144aa" />
 
+# how they working together
+Component	Role in the Sandbox	Analogy
+skills (/skills/cluster-troubleshoot/investigate-alert)	Provides the Standard Operating Procedure (SOP) and pre-built diagnostic scripts	The runbook an SRE follows
+mcpServers (kubernetes-mcp-server)	Provides structured read/write access to Kubernetes and OpenShift resources	The CLI / API client the SRE uses to inspect and fix the cluster
+
+| Column 1 | Column 2 | Column 3 |
+| :--- | :---: | ---: |
+| Left-aligned | Center-aligned | Right-aligned |
+| Row 2, Col 1 | Row 2, Col 2 | Row 2, Col 3 |
 ```
 API_TOKEN=$(oc get secret credentials -n openshift-lightspeed -o jsonpath='{.data.apitoken}' | base64 -d)
 

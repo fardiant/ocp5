@@ -1,5 +1,7 @@
 # Investigate any firing alerts or degraded cluster operators on the hub cluster by querying ClusterOperators, nodes, and firing alerts, then saves a root-cause report and proposed remediation plan(s) to an AnalysisResult custom resource.
 
+<img width="1103" height="816" alt="image" src="https://github.com/user-attachments/assets/0222eeb9-b1df-4142-8e7f-8d8175b144aa" />
+
 ```
 API_TOKEN=$(oc get secret credentials -n openshift-lightspeed -o jsonpath='{.data.apitoken}' | base64 -d)
 

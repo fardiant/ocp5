@@ -133,6 +133,58 @@ EOF
 # Agentic run
 https://docs.google.com/document/d/1MttXJTVXW3i1669huXz85oP3fwVZqHoTiKDh26Oxnww/edit?tab=t.4ynd6ezafmkh#heading=h.pmggbipqoft5
 
+
+# working
+
+```
+API_TOKEN=$(oc get secret credentials -n openshift-lightspeed -o jsonpath='{.data.apitoken}' | base64 -d)
+
+oc create secret generic agentic-llm-secret   --from-literal=OPENAI_API_KEY="$API_TOKEN"   -n openshift-lightspeed
+
+oc apply -f - <<'EOF'
+apiVersion: agentic.openshift.io/v1alpha1
+kind: LLMProvider
+metadata:
+  name: corp-vllm
+spec:
+  openAI:
+    credentialsSecret:
+      name: agentic-llm-secret
+    url: https://models.corp.redhat.com/oai/v1
+  type: OpenAI
+EOF
+
+oc apply -f - <<'EOF'
+apiVersion: agentic.openshift.io/v1alpha1
+kind: Agent
+metadata:
+  name: default
+spec:
+  llmProvider:
+    name: corp-vllm
+  maxTurns: 200
+  model: Qwen3.8-27B-FP8
+EOF
+
+oc apply -f - <<'EOF'
+apiVersion: agentic.openshift.io/v1alpha1
+kind: ApprovalPolicy
+metadata:
+  name: cluster
+spec:
+  stages:
+    - name: Analysis
+      approval: Automatic
+    - name: Execution
+      approval: Manual
+    - name: Verification
+      approval: Automatic
+EOF
+```
+
+
+
+# not used
 ```
 TOKEN=$(oc get secret credentials -n openshift-lightspeed -o jsonpath='{.data.apitoken}' | base64 -d)
 oc patch secret credentials -n openshift-lightspeed --type=merge -p "{\"stringData\":{\"OPENAI_API_KEY\":\"${TOKEN}\"}}"

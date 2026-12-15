@@ -294,3 +294,31 @@ spec:
   maxTurns: 200
 EOF
 ```
+ # from the internet
+```
+kind: Agent
+metadata:
+  name: default
+spec:
+  llmProvider:
+    name: openai
+  model: gpt-5.6-sol
+
+kind: ApprovalPolicy
+spec:
+  stages:
+    - name: Analysis
+      approval: Automatic
+    - name: Execution
+      approval: Manual
+    - name: Verification
+      approval: Automatic
+
+kind: AgenticRun
+spec:
+  tools:
+    skills:
+      - image: .../agentic-skills
+        paths:
+          - .../investigate-alert
+```

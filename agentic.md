@@ -7,10 +7,10 @@ Component	Role in the Sandbox	Analogy
 skills (/skills/cluster-troubleshoot/investigate-alert)	Provides the Standard Operating Procedure (SOP) and pre-built diagnostic scripts	The runbook an SRE follows
 mcpServers (kubernetes-mcp-server)	Provides structured read/write access to Kubernetes and OpenShift resources	The CLI / API client the SRE uses to inspect and fix the cluster
 
-| Column 1 | Column 2 | Column 3 |
+| Component | Role in the Sandbox | Analogy |
 | :--- | :---: | ---: |
-| Left-aligned | Center-aligned | Right-aligned |
-| Row 2, Col 1 | Row 2, Col 2 | Row 2, Col 3 |
+| skills (/skills/cluster-troubleshoot/investigate-alert) | Provides the Standard Operating Procedure (SOP) and pre-built diagnostic scripts | The runbook an SRE follows |
+| mcpServers (kubernetes-mcp-server) | Provides structured read/write access to Kubernetes and OpenShift resources | The CLI / API client the SRE uses to inspect and fix the cluster |
 ```
 API_TOKEN=$(oc get secret credentials -n openshift-lightspeed -o jsonpath='{.data.apitoken}' | base64 -d)
 

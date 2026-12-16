@@ -28,12 +28,6 @@ rm -f /tmp/global-pull-secret.json
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  annotations:
-    argocd.argoproj.io/hydrate: normal
-  finalizers:
-    - resources-finalizer.argocd.argoproj.io
-  labels:
-    velero.io/exclude-from-backup: "true"
   name: exoplanet-local-cluster
   namespace: openshift-gitops
 spec:

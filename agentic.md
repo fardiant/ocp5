@@ -4,7 +4,7 @@
 
 <img width="1427" height="523" alt="image" src="https://github.com/user-attachments/assets/9ddb6e06-b3d8-42bf-ab44-371fe1a3a8ab" />
 
-# how they working together
+# how mcpserver and skills they working together
 ```
 apiVersion: agentic.openshift.io/v1alpha1
 kind: AgenticRun
@@ -27,7 +27,9 @@ spec:
       - image: quay.io/openshiftanalytics/agentic-skills:latest
         paths:
           - /skills/cluster-troubleshoot/investigate-alert
+
 ```
+
 | Component | Role in the Sandbox | Analogy |
 | :--- | :---: | ---: |
 | skills (/skills/cluster-troubleshoot/investigate-alert) | Provides the Standard Operating Procedure (SOP) and pre-built diagnostic scripts | The runbook an SRE follows |

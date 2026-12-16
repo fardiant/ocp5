@@ -22,3 +22,35 @@ oc set data secret/pull-secret -n openshift-config --from-file=.dockerconfigjson
 rm -f /tmp/global-pull-secret.json
 
 ```
+
+# create app
+```
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  annotations:
+    argocd.argoproj.io/hydrate: normal
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+  labels:
+    velero.io/exclude-from-backup: "true"
+  name: exoplanet-local-cluster
+  namespace: openshift-gitops
+spec:
+  destination:
+    namespace: exoplanet
+    server: https://cluster-proxy-addon-user.multicluster-engine.svc.cluster.local:9092/local-cluster
+  project: default
+  sources:
+    - path: declarative-review/overlays/production
+      repoURL: http://infra.5g-deployment.lab:3000/student/exoplanet.git
+      targetRevision: main
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - PruneLast=true
+```

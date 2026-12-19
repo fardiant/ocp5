@@ -12,7 +12,7 @@ podman pull docker.io/calvarado2004/exoplanets
 podman tag docker.io/calvarado2004/exoplanets infra.5g-deployment.lab:9443/calvarado2004/exoplanets
 podman push infra.5g-deployment.lab:9443/calvarado2004/exoplanets --remove-signatures
 ```
-# add tls
+# add tls infra.5g-deployment.lab..9443 to openshift
 ```
 oc create configmap registry-cas -n openshift-config --from-file=infra.5g-deployment.lab..9443=/etc/pki/ca-trust/source/anchors/rootCA.pem
 oc patch image.config.openshift.io/cluster --patch '{"spec":{"additionalTrustedCA":{"name":"registry-cas"}}}' --type=merge

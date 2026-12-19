@@ -52,3 +52,28 @@ spec:
       - CreateNamespace=true
       - PruneLast=true
 ```
+
+```
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: myapp
+  namespace: openshift-gitops
+spec:
+  destination:
+    namespace: test
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    path: declarative-review/overlays/production
+    repoURL: http://infra.5g-deployment.lab:3000/student/exoplanet.git
+    targetRevision: main
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - PruneLast=true
+```

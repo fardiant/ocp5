@@ -12,7 +12,11 @@ podman pull docker.io/calvarado2004/exoplanets
 podman tag docker.io/calvarado2004/exoplanets infra.5g-deployment.lab:8443/calvarado2004/exoplanets
 podman push infra.5g-deployment.lab:8443/calvarado2004/exoplanets --remove-signatures
 ```
-
+# add tls
+```
+oc create configmap infra-ca -n openshift-config --from-file=ca-bundle.crt=/path/to/infra-ca.crt
+oc patch proxy/cluster --type=merge --patch='{"spec":{"trustedCA":{"name":"infra-ca"}}}'
+```
 # modify pull-secret
 ```
 oc get secret/pull-secret -n openshift-config --template='{{index .data ".dockerconfigjson" | base64decode}}' > /tmp/global-pull-secret.json

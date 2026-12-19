@@ -14,8 +14,8 @@ podman push infra.5g-deployment.lab:9443/calvarado2004/exoplanets --remove-signa
 ```
 # add tls
 ```
-oc create configmap infra-ca -n openshift-config --from-file=ca-bundle.crt=/path/to/infra-ca.crt
-oc patch proxy/cluster --type=merge --patch='{"spec":{"trustedCA":{"name":"infra-ca"}}}'
+oc create configmap registry-cas -n openshift-config --from-file=infra.5g-deployment.lab..9443=/etc/pki/ca-trust/source/anchors/rootCA.pem
+oc patch image.config.openshift.io/cluster --patch '{"spec":{"additionalTrustedCA":{"name":"registry-cas"}}}' --type=merge
 ```
 # modify pull-secret
 ```

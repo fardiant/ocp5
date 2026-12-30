@@ -1,4 +1,4 @@
-# pull and push images
+# pull from internet and push images to local repo
 ```
 mkdir /root/.docker
 cp /root/openshift_pull.json /root/.docker/config.json
